@@ -12,7 +12,7 @@ const ar = {
   soldOut: "نفدت الكمية", only: (n: number) => `متبقٍ ${n} فقط`, quantity: "الكمية", remove: "احذف", choose: "اختر",
   emptyCart: "السلة فارغة", emptyCartText: "تصفّح المنتجات وأضف ما يعجبك.", browse: "تصفّح المنتجات", noProducts: "لا توجد منتجات هنا حتى الآن.",
   subtotal: "المجموع", shipping: "الشحن", free: "مجاني", total: "الإجمالي", checkout: "أكمل الطلب",
-  orderWhatsapp: "اطلب على واتساب", newOrder: "طلب جديد", viewAll: "كل المنتجات", was: "بدلًا من",
+  orderWhatsapp: "اطلب على واتساب", newOrder: "طلب جديد", viewAll: "كل المنتجات", was: "بدلًا من", save: "وفّر",
 };
 
 const en: typeof ar = {
@@ -27,7 +27,7 @@ const en: typeof ar = {
   soldOut: "Sold out", only: (n: number) => `Only ${n} left`, quantity: "Quantity", remove: "Remove", choose: "Choose",
   emptyCart: "Your cart is empty", emptyCartText: "Browse the products and add what you like.", browse: "Browse products", noProducts: "No products here yet.",
   subtotal: "Subtotal", shipping: "Shipping", free: "Free", total: "Total", checkout: "Check out",
-  orderWhatsapp: "Order on WhatsApp", newOrder: "New order", viewAll: "All products", was: "Was",
+  orderWhatsapp: "Order on WhatsApp", newOrder: "New order", viewAll: "All products", was: "Was", save: "Save",
 };
 
 export const ui = config.locale === "ar" ? ar : en;

@@ -30,7 +30,7 @@ export function CartView({ products, shippingRule, whatsapp }: Props) {
       <ul className="border-t border-line">
         {items.map((i) => (
           <li key={i.key} className="grid grid-cols-[5.5rem_1fr] gap-4 border-b border-line py-5">
-            <div className="aspect-[4/5] overflow-hidden rounded-box bg-surface">
+            <div className="aspect-[4/5] overflow-hidden rounded-[min(var(--box-radius),1rem)] bg-surface">
               {i.product.images[0] && <Image src={i.product.images[0]} alt="" width={180} height={225} className="h-full w-full object-cover" />}
             </div>
             <div>

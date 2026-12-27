@@ -34,6 +34,12 @@ function readable(color: string, background: string) {
   return format([target, target, target]);
 }
 
+/** The footer has white text, so it takes the darkest brand colour, or near black when none is dark enough. */
+function darkest({ ink, primary, background }: Site["theme"]) {
+  const [dark] = [primary, ink, background].sort((a, b) => luminance(a) - luminance(b));
+  return contrast(dark, "#ffffff") >= 10 ? dark : "#161616";
+}
+
 /** Clients pick any brand colour, so the text colours around it are worked out, not guessed. */
 export function themeCss({ theme }: Site) {
   const vars = {
@@ -43,8 +49,10 @@ export function themeCss({ theme }: Site) {
     "--primary": theme.primary,
     "--on-primary": textOn(theme.primary, "#ffffff"),
     "--primary-text": readable(theme.primary, theme.background),
+    "--footer": darkest(theme),
     "--accent": theme.accent,
     "--on-accent": textOn(theme.accent, theme.ink),
   };
-  return `:root{${Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(";")}}`;
+  const scheme = luminance(theme.background) > 0.18 ? "light" : "dark";
+  return `:root{color-scheme:${scheme};${Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(";")}}`;
 }

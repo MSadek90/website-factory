@@ -29,10 +29,10 @@ export const adminUi = config.locale === "ar" ? ar : en;
 const arFields: Record<string, string> = {
   name: "الاسم", description: "الوصف (يظهر في نتائج البحث)", logo: "الشعار", contact: "بيانات التواصل", phone: "رقم الهاتف", whatsapp: "رقم واتساب (أرقام فقط بكود الدولة)", email: "البريد الإلكتروني", address: "العنوان", mapUrl: "رابط الخريطة", hours: "المواعيد", days: "الأيام", time: "الوقت",
   social: "صفحات التواصل", theme: "الألوان", background: "الخلفية", surface: "الخلفية الثانية", ink: "النص", primary: "اللون الأساسي", accent: "اللون المساعد", shipping: "الشحن", fee: "سعر الشحن", freeOver: "شحن مجاني فوق مبلغ (صفر يلغيه)",
-  navLabel: "الاسم في القائمة العلوية", title: "العنوان", text: "النص", label: "نص الزر", href: "رابط الزر", secondary: "الزر الثاني", image: "الصورة", imageAlt: "وصف الصورة", variant: "شكل الواجهة", items: "العناصر", location: "المكان", price: "السعر", specs: "المواصفات", status: "الحالة", groups: "المجموعات", points: "النقاط", caption: "التعليق", quote: "الرأي", question: "السؤال", answer: "الإجابة", showForm: "أظهر نموذج الرسائل", primaryButton: "الزر الأول",
+  navLabel: "الاسم في القائمة العلوية", title: "العنوان", text: "النص", label: "نص الزر", href: "رابط الزر", secondary: "الزر الثاني", image: "الصورة", imageAlt: "وصف الصورة", variant: "شكل الواجهة", items: "العناصر", location: "المكان", kind: "النوع (للتصفية)", price: "السعر", specs: "المواصفات", status: "الحالة", groups: "المجموعات", points: "النقاط", caption: "التعليق", quote: "الرأي", question: "السؤال", answer: "الإجابة", showForm: "أظهر نموذج الرسائل", primaryButton: "الزر الأول",
 };
 const enFields: Record<string, string> = {
-  description: "Description (shown in search results)", whatsapp: "WhatsApp (digits only, with country code)", mapUrl: "Map link", surface: "Second background", ink: "Text colour", freeOver: "Free shipping above (0 turns it off)", fee: "Shipping fee", navLabel: "Name in the top menu", href: "Button link", label: "Button text", secondary: "Second button", imageAlt: "Image description", variant: "Hero layout", specs: "Details", showForm: "Show the message form", primaryButton: "First button",
+  description: "Description (shown in search results)", whatsapp: "WhatsApp (digits only, with country code)", mapUrl: "Map link", surface: "Second background", ink: "Text colour", freeOver: "Free shipping above (0 turns it off)", fee: "Shipping fee", navLabel: "Name in the top menu", href: "Button link", label: "Button text", secondary: "Second button", imageAlt: "Image description", variant: "Hero layout", specs: "Details", kind: "Kind (for the filter)", showForm: "Show the message form", primaryButton: "First button",
 };
 export function fieldLabel(key: string) {
   const known = (config.locale === "ar" ? arFields : enFields)[key];
@@ -48,8 +48,8 @@ const enSections: Record<string, string> = {
 export const sectionName = (type: string) => (config.locale === "ar" ? arSections : enSections)[type] ?? type;
 
 export const heroVariants: Record<string, string> = config.locale === "ar"
-  ? { panorama: "صورة بعرض الصفحة تحت النص", shelf: "منتجات على رف", block: "نص كبير وصورة دائرية", split: "نص بجانب المواعيد" }
-  : { panorama: "Full-width picture under the text", shelf: "Products on a shelf", block: "Large text and round picture", split: "Text beside the opening hours" };
+  ? { panorama: "صورة تملأ الشاشة والنص أسفلها", shelf: "عنوان عريض وصورة كبيرة تحته", block: "نص كبير فوق صورة قريبة", split: "مربعات: نص وصورة ومواعيد وهاتف" }
+  : { panorama: "Full-screen photo, text at the bottom", shelf: "Wide headline, large photo below", block: "Large text over a close-up photo", split: "Tiles: text, photo, opening hours and phone" };
 
 export const formatDate = (date: Date) =>
   new Intl.DateTimeFormat(config.locale === "ar" ? "ar-EG-u-nu-latn" : "en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: config.timeZone }).format(date);

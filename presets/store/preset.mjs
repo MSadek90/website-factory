@@ -1,23 +1,23 @@
 import { contact } from "../shared.mjs";
 
 const base = { compareAt: null, options: [], stock: null, featured: true, active: true };
-const image = (name) => [`/demo/${name}.svg`];
+const image = (name) => [`/demo/${name}.webp`];
 
 export default {
   label: "Online store",
   requiresStore: true,
   fonts: {
-    packages: { "@fontsource-variable/readex-pro": "^6.0.0" },
-    imports: ["@fontsource-variable/readex-pro"],
-    heading: '"Readex Pro Variable"', body: '"Readex Pro Variable"', weight: 650,
+    packages: { "@fontsource-variable/alexandria": "^6.0.0" },
+    imports: ["@fontsource-variable/alexandria"],
+    heading: '"Alexandria Variable"', body: '"Alexandria Variable"', weight: 500,
   },
-  radius: { box: "4px", control: "999px" },
-  theme: { background: "#FFFFFF", surface: "#EEF0F6", ink: "#1B1D3A", primary: "#2B3AA0", accent: "#FFC9D6" },
+  radius: { box: "24px", control: "999px" },
+  theme: { background: "#FFFFFF", surface: "#EFEBE8", ink: "#241C19", primary: "#241C19", accent: "#E9C3AE" },
   ar: {
-    description: "أدوات منزلية ملونة للبيت، مع توصيل إلى باب بيتك.",
+    description: "خزف وإضاءة ومفروشات للبيت، مع توصيل إلى باب بيتك.",
     contact: contact.ar,
     sections: [
-      { type: "hero", id: "hero", variant: "shelf", title: "رفّ واحد يغيّر شكل الغرفة", text: "أكواب ومصابيح ووسائد بألوان تليق ببعضها. اختر قطعة، ونوصلها إلى باب بيتك.", primary: { label: "تصفّح المنتجات", href: "/shop" }, secondary: { label: "اسأل على واتساب", href: "#whatsapp" }, image: "/demo/shelf.svg", imageAlt: "رف عليه مصباح وكوب ومزهرية ووسادة وشمعة وسلة" },
+      { type: "hero", id: "hero", variant: "shelf", title: "بيت أهدى، قطعة قطعة", text: "خزف وإضاءة ومفروشات بألوان طبيعية تليق ببعضها.", primary: { label: "تصفّح المنتجات", href: "/shop" }, secondary: { label: "اسأل على واتساب", href: "#whatsapp" }, image: "/demo/vases.webp", imageAlt: "مزهريات خزف بدرجات البيج والبني على قماش أبيض" },
       { type: "products", id: "products", title: "وصل حديثًا", text: "" },
       { type: "features", id: "delivery", navLabel: "التوصيل", title: "التوصيل والاسترجاع", text: "راجع هذه البنود وعدّلها حسب سياسة المتجر.", items: [
         { title: "مدة التوصيل", text: "اكتب عدد الأيام داخل المدينة وخارجها." },
@@ -29,10 +29,10 @@ export default {
     ],
   },
   en: {
-    description: "Colourful things for the home, delivered to your door.",
+    description: "Ceramics, lighting and textiles for the home, delivered to your door.",
     contact: contact.en,
     sections: [
-      { type: "hero", id: "hero", variant: "shelf", title: "One shelf can change the room", text: "Mugs, lamps and cushions in colours that get along. Choose a piece and we bring it to your door.", primary: { label: "Browse products", href: "/shop" }, secondary: { label: "Ask on WhatsApp", href: "#whatsapp" }, image: "/demo/shelf.svg", imageAlt: "A shelf with a lamp, mug, vase, cushion, candle and basket" },
+      { type: "hero", id: "hero", variant: "shelf", title: "A calmer home, piece by piece", text: "Ceramics, lighting and textiles in natural colours that belong together.", primary: { label: "Browse products", href: "/shop" }, secondary: { label: "Ask on WhatsApp", href: "#whatsapp" }, image: "/demo/vases.webp", imageAlt: "Beige and brown ceramic vases on white cloth" },
       { type: "products", id: "products", title: "New in", text: "" },
       { type: "features", id: "delivery", navLabel: "Delivery", title: "Delivery and returns", text: "Review these and edit them to match the store's policy.", items: [
         { title: "Delivery time", text: "Write the number of days inside and outside the city." },
@@ -45,20 +45,20 @@ export default {
   },
   products: {
     ar: [
-      { ...base, slug: "blue-mug", name: "كوب خزف أزرق", description: "كوب بيد عريضة وحافة وردية. السعة 350 مل.", price: 180, category: "المطبخ", images: image("mug"), stock: 24 },
-      { ...base, slug: "amber-lamp", name: "مصباح طاولة", description: "قاعدة معدنية وغطاء قماش بلون العنبر.", price: 890, compareAt: 1050, category: "الإضاءة", images: image("lamp"), stock: 6 },
-      { ...base, slug: "coral-vase", name: "مزهرية مرجانية", description: "مزهرية خزف بفتحة ضيقة تكفي ثلاثة أغصان.", price: 420, category: "الديكور", images: image("vase"), stock: 3 },
-      { ...base, slug: "striped-cushion", name: "وسادة مخططة", description: "غطاء قطن بسحّاب، ويُغسل في الغسالة.", price: 310, category: "المفروشات", images: image("cushion"), options: [{ name: "المقاس", values: ["45 × 45", "60 × 60"] }, { name: "اللون", values: ["أزرق", "وردي"] }] },
-      { ...base, slug: "woven-basket", name: "سلة منسوجة", description: "سلة بيد ثابتة للأغطية أو الألعاب.", price: 540, category: "الديكور", images: image("basket"), stock: 0 },
-      { ...base, slug: "cotton-candle", name: "شمعة القطن", description: "شمعة برائحة القطن النظيف.", price: 230, category: "الديكور", images: image("candle"), stock: 40 },
+      { ...base, slug: "clay-vase", name: "مزهرية طين", description: "مزهرية خزف غير لامعة بفتحة ضيقة تكفي ثلاثة أغصان.", price: 420, category: "الديكور", images: image("clay-vase"), stock: 3 },
+      { ...base, slug: "globe-lamp", name: "مصباح كروي", description: "كرة زجاج أبيض على قاعدة معدنية، بإضاءة دافئة لا تُجهد العين.", price: 890, compareAt: 1050, category: "الإضاءة", images: image("globe-lamp"), stock: 6 },
+      { ...base, slug: "striped-mug", name: "كوب خزف مخطط", description: "كوب بخطوط محفورة يدويًا ويد عريضة. السعة 350 مل.", price: 180, category: "المطبخ", images: image("striped-mug"), stock: 24 },
+      { ...base, slug: "linen-cushion", name: "وسادة منقوشة", description: "غطاء بسحّاب، ويُغسل في الغسالة.", price: 310, category: "المفروشات", images: image("linen-cushion"), options: [{ name: "المقاس", values: ["45 × 45", "60 × 60"] }, { name: "اللون", values: ["بيج", "رمادي"] }] },
+      { ...base, slug: "glass-candle", name: "شمعة في برطمان زجاج", description: "شمعة بفتيل خشب، والبرطمان يصلح للاستخدام بعدها.", price: 230, category: "الديكور", images: image("glass-candle"), stock: 40 },
+      { ...base, slug: "vase-set", name: "طقم مزهريات حجري", description: "ثلاث قطع: أسطوانة وحلقة وكرة صغيرة.", price: 1240, category: "الديكور", images: image("vase-set"), stock: 0 },
     ],
     en: [
-      { ...base, slug: "blue-mug", name: "Blue ceramic mug", description: "A mug with a wide handle and a pink rim. Holds 350 ml.", price: 180, category: "Kitchen", images: image("mug"), stock: 24 },
-      { ...base, slug: "amber-lamp", name: "Table lamp", description: "Metal base with an amber fabric shade.", price: 890, compareAt: 1050, category: "Lighting", images: image("lamp"), stock: 6 },
-      { ...base, slug: "coral-vase", name: "Coral vase", description: "A ceramic vase with a narrow neck, made for three stems.", price: 420, category: "Decor", images: image("vase"), stock: 3 },
-      { ...base, slug: "striped-cushion", name: "Striped cushion", description: "Cotton cover with a zip. Machine washable.", price: 310, category: "Textiles", images: image("cushion"), options: [{ name: "Size", values: ["45 × 45", "60 × 60"] }, { name: "Colour", values: ["Blue", "Pink"] }] },
-      { ...base, slug: "woven-basket", name: "Woven basket", description: "A basket with a fixed handle for blankets or toys.", price: 540, category: "Decor", images: image("basket"), stock: 0 },
-      { ...base, slug: "cotton-candle", name: "Cotton candle", description: "A candle that smells of clean cotton.", price: 230, category: "Decor", images: image("candle"), stock: 40 },
+      { ...base, slug: "clay-vase", name: "Clay vase", description: "A matt ceramic vase with a narrow neck, made for three stems.", price: 420, category: "Decor", images: image("clay-vase"), stock: 3 },
+      { ...base, slug: "globe-lamp", name: "Globe lamp", description: "A white glass globe on a metal base, with a warm, soft light.", price: 890, compareAt: 1050, category: "Lighting", images: image("globe-lamp"), stock: 6 },
+      { ...base, slug: "striped-mug", name: "Striped ceramic mug", description: "A mug with hand-carved stripes and a wide handle. Holds 350 ml.", price: 180, category: "Kitchen", images: image("striped-mug"), stock: 24 },
+      { ...base, slug: "linen-cushion", name: "Patterned cushion", description: "Cover with a zip. Machine washable.", price: 310, category: "Textiles", images: image("linen-cushion"), options: [{ name: "Size", values: ["45 × 45", "60 × 60"] }, { name: "Colour", values: ["Beige", "Grey"] }] },
+      { ...base, slug: "glass-candle", name: "Candle in a glass jar", description: "A wooden-wick candle. Keep the jar when it is finished.", price: 230, category: "Decor", images: image("glass-candle"), stock: 40 },
+      { ...base, slug: "vase-set", name: "Stone vase set", description: "Three pieces: a cylinder, a ring and a small globe.", price: 1240, category: "Decor", images: image("vase-set"), stock: 0 },
     ],
   },
 };

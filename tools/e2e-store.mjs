@@ -78,17 +78,17 @@ const place = (page) => page.getByRole("button", { name: "أكّد الطلب" }
 
 try {
   await sql`delete from rate_limits`;
-  await sql`update products set stock = 24 where slug = 'blue-mug'`;
-  await sql`update products set stock = 3, price = 42000 where slug = 'coral-vase'`;
-  await sql`update products set stock = 6 where slug = 'amber-lamp'`;
+  await sql`update products set stock = 24 where slug = 'striped-mug'`;
+  await sql`update products set stock = 3, price = 42000 where slug = 'clay-vase'`;
+  await sql`update products set stock = 6 where slug = 'globe-lamp'`;
   const page = await newPage();
 
   await test("options must be chosen, and are kept in the cart", async () => {
-    await page.goto(`${base}/product/striped-cushion`);
+    await page.goto(`${base}/product/linen-cushion`);
     await page.getByRole("button", { name: "أضف إلى السلة" }).click();
     assert.equal(await page.evaluate(() => localStorage.getItem("cart")), null);
     await page.getByText("60 × 60").click();
-    await page.getByText("وردي", { exact: true }).click();
+    await page.getByText("رمادي", { exact: true }).click();
     await page.getByRole("button", { name: "أضف إلى السلة" }).click();
     await page.getByRole("link", { name: "افتح السلة" }).click();
     await page.getByText("المقاس: 60 × 60").waitFor();
@@ -98,7 +98,7 @@ try {
   });
 
   await test("cash on delivery saves the order and takes the stock", async () => {
-    await buy(page, "blue-mug", "cod", { quantity: 2 });
+    await buy(page, "striped-mug", "cod", { quantity: 2 });
     await shot(page, "checkout");
     await place(page);
     await page.waitForURL("**/order/**");
@@ -106,34 +106,34 @@ try {
     await shot(page, "order");
     const order = await lastOrder();
     assert.deepEqual([order.subtotal, order.shipping, order.total, order.method, order.paid], [36000, 5000, 41000, "cod", false]);
-    assert.equal(await stockOf("blue-mug"), 22);
+    assert.equal(await stockOf("striped-mug"), 22);
     assert.equal(await page.evaluate(() => localStorage.getItem("cart")), "[]");
   });
 
   await test("a price that changed during checkout is shown before charging", async () => {
-    await buy(page, "coral-vase", "cod");
-    await sql`update products set price = 50000 where slug = 'coral-vase'`;
+    await buy(page, "clay-vase", "cod");
+    await sql`update products set price = 50000 where slug = 'clay-vase'`;
     const before = (await lastOrder()).id;
     await place(page);
     await page.getByText("تغيّر سعر أحد المنتجات").waitFor();
     assert.equal((await lastOrder()).id, before);
-    await sql`update products set price = 42000 where slug = 'coral-vase'`;
+    await sql`update products set price = 42000 where slug = 'clay-vase'`;
   });
 
   await test("two buyers cannot both take the last piece", async () => {
-    await sql`update products set stock = 1 where slug = 'coral-vase'`;
+    await sql`update products set stock = 1 where slug = 'clay-vase'`;
     const pages = await Promise.all([newPage(), newPage()]);
-    await Promise.all(pages.map((p) => buy(p, "coral-vase", "cod")));
+    await Promise.all(pages.map((p) => buy(p, "clay-vase", "cod")));
     const [{ count: before }] = await sql`select count(*)::int from orders`;
     await Promise.all(pages.map(place));
     await Promise.all(pages.map((p) => Promise.race([p.waitForURL("**/order/**"), p.getByText("لم تعد متاحة").waitFor()])));
     const [{ count: after }] = await sql`select count(*)::int from orders`;
     assert.equal(after - before, 1);
-    assert.equal(await stockOf("coral-vase"), 0);
+    assert.equal(await stockOf("clay-vase"), 0);
   });
 
   await test("Paymob: the order is paid only by a signed callback with the right amount", async () => {
-    await buy(page, "amber-lamp", "paymob");
+    await buy(page, "globe-lamp", "paymob");
     await place(page);
     await page.waitForURL(/unifiedcheckout/);
     const order = await lastOrder();
@@ -157,7 +157,7 @@ try {
 
   await test("Paymob down: the order survives and can be paid later, on one payment page", async () => {
     paymobDown = true;
-    await buy(page, "amber-lamp", "paymob");
+    await buy(page, "globe-lamp", "paymob");
     await place(page);
     await page.getByText("لم تفتح صفحة الدفع").waitFor();
     paymobDown = false;
@@ -174,7 +174,7 @@ try {
     const insert = async (ref) => (await sql`
       insert into orders (token, checkout_key, method, payment_ref, customer, items, subtotal, shipping, total, currency)
       values (${randomUUID()}, ${randomUUID()}, 'stripe', ${ref}, ${sql.json({ name: "Test", phone: "0100", email: "", city: "Cairo", address: "Street", notes: "" })},
-        ${sql.json([{ slug: "blue-mug", name: "mug", options: {}, quantity: 2, price: 18000 }])}, 36000, 0, 36000, 'EGP') returning id`)[0].id;
+        ${sql.json([{ slug: "striped-mug", name: "mug", options: {}, quantity: 2, price: 18000 }])}, 36000, 0, 36000, 'EGP') returning id`)[0].id;
     const send = (type, object, secret = process.env.STRIPE_WEBHOOK_SECRET) => {
       const payload = JSON.stringify({ id: "evt_1", object: "event", type, data: { object } });
       return fetch(`${base}/api/webhooks/stripe`, { method: "POST", body: payload, headers: { "stripe-signature": Stripe.webhooks.generateTestHeaderString({ payload, secret }) } });
@@ -186,11 +186,11 @@ try {
     assert.equal((await sql`select paid from orders where id = ${ids[0]}`)[0].paid, false);
     assert.equal((await send("checkout.session.completed", session(0))).status, 200);
     assert.equal((await sql`select paid from orders where id = ${ids[0]}`)[0].paid, true);
-    const before = await stockOf("blue-mug");
+    const before = await stockOf("striped-mug");
     await send("checkout.session.expired", session(1));
     await send("checkout.session.expired", session(1));
     await send("checkout.session.expired", session(0));
-    assert.equal(await stockOf("blue-mug"), before + 2, "returned once, and not for the paid order");
+    assert.equal(await stockOf("striped-mug"), before + 2, "returned once, and not for the paid order");
   });
 
   await test("visitors cannot reach the admin or upload files", async () => {
@@ -228,15 +228,15 @@ try {
   });
 
   await test("cancelling an order returns its stock once", async () => {
-    const [order] = await sql`select id from orders where method = 'cod' and status = 'new' and items->0->>'slug' = 'blue-mug' order by id desc limit 1`;
-    const before = await stockOf("blue-mug");
+    const [order] = await sql`select id from orders where method = 'cod' and status = 'new' and items->0->>'slug' = 'striped-mug' order by id desc limit 1`;
+    const before = await stockOf("striped-mug");
     admin.on("dialog", (d) => d.accept());
     await admin.goto(`${base}/admin/orders/${order.id}`);
     await shot(admin, "admin-order");
     await admin.getByLabel("حالة الطلب").selectOption("cancelled");
     await admin.getByRole("button", { name: "حدّث الحالة" }).click();
     await admin.getByRole("button", { name: "حدّث الحالة" }).waitFor({ state: "detached" });
-    assert.equal(await stockOf("blue-mug"), before + 2);
+    assert.equal(await stockOf("striped-mug"), before + 2);
   });
 
   await test("a product is added with a photo and options, then edited and deleted", async () => {

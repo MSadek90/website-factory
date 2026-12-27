@@ -72,7 +72,7 @@ function ListField({ name, label, value, onChange, scope }: Omit<Props, "value">
     <fieldset className="grid gap-3">
       <legend className="mb-2 font-bold">{label}</legend>
       {value.map((item, i) => (
-        <div key={i} className="grid gap-3 rounded-control border border-line p-4">
+        <div key={i} className="grid gap-3 rounded-xl border border-line p-4">
           {typeof item === "string"
             ? <input value={item} aria-label={`${label} ${i + 1}`} onChange={(e) => replace(i, e.target.value)} className="field" />
             : <ObjectFields value={item as Record<string, unknown>} onChange={(next) => replace(i, next)} scope={scope} />}

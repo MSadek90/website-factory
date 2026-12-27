@@ -10,4 +10,4 @@ Generates one independent Next.js site per client from shared layers. Read READM
 - Prices are major units in `content/products.json`, and whole piastres/cents everywhere else.
 - Every admin page and action calls `requireAdmin()` itself.
 - After changing `layers/` or `presets/`: `npm test`, then `npm run verify`. After changing the store, payments or admin, also run `tools/e2e-store.mjs` (see tools/README.md).
-- Demo pictures are drawn by `node tools/demo-art.mjs`.
+- Demo pictures are real photos; `presets/PHOTOS.md` lists their sources. Never use drawn illustrations in place of photos, and check a new design in screenshots on desktop and phone.

@@ -5,10 +5,10 @@ const button = { label: "", href: "" };
 
 /** What a new, empty entry looks like, by section type and list name. */
 export const blankItems: Record<string, unknown> = {
-  "listings.items": { title: "", location: "", price: "", specs: [], image: "", status: "" },
+  "listings.items": { title: "", location: "", kind: "", price: "", specs: [], image: "", status: "" },
   "features.items": { title: "", text: "" },
   "steps.items": { title: "", text: "" },
-  "menu.groups": { title: "", items: [] },
+  "menu.groups": { title: "", image: "", items: [] },
   "menu.items": { name: "", text: "", price: "" },
   "gallery.items": { image: "", caption: "" },
   "testimonials.items": { quote: "", name: "" },

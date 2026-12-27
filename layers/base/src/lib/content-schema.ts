@@ -41,7 +41,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
     title: short,
     text,
     items: z
-      .array(z.object({ title: short, location: short, price: short, specs: z.array(short).max(10), image, status: short.default("") }))
+      .array(z.object({ title: short, location: short, kind: short.default(""), price: short, specs: z.array(short).max(10), image, status: short.default("") }))
       .max(100),
   }),
   z.object({
@@ -63,7 +63,7 @@ export const sectionSchema = z.discriminatedUnion("type", [
     title: short,
     text,
     groups: z
-      .array(z.object({ title: short, items: z.array(z.object({ name: short, text, price: short })).max(60) }))
+      .array(z.object({ title: short, image: image.default(""), items: z.array(z.object({ name: short, text, price: short })).max(60) }))
       .max(20),
   }),
   z.object({

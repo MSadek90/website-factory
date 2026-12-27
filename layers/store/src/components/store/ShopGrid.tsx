@@ -14,13 +14,13 @@ export function ShopGrid({ products }: { products: Product[] }) {
       {categories.length > 1 && (
         <div className="mt-6 flex flex-wrap gap-2">
           {["", ...categories].map((c) => (
-            <button key={c} aria-pressed={c === category} onClick={() => setCategory(c)} className="min-h-11 rounded-control border border-line px-4 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary">
+            <button key={c} aria-pressed={c === category} onClick={() => setCategory(c)} className="chip">
               {c || ui.all}
             </button>
           ))}
         </div>
       )}
-      <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-2 gap-x-2 gap-y-6 md:gap-x-3 lg:grid-cols-3">
         {shown.map((p) => <li key={p.slug}><ProductCard product={p} /></li>)}
       </ul>
     </>
