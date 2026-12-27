@@ -1,3 +1,7 @@
 node_modules
 sites/
 .DS_Store
+
+# Client details stay on this computer: the repository is public. Only the examples are shared.
+/clients/*
+!/clients/example-*.json
