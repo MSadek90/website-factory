@@ -1,0 +1,8 @@
+# Paymob: Dashboard > Settings > Account info, and Developers > Payment integrations
+# Set the "processed callback" of each integration to https://YOUR-SITE/api/webhooks/paymob
+PAYMOB_BASE_URL=https://accept.paymob.com
+PAYMOB_SECRET_KEY=
+PAYMOB_PUBLIC_KEY=
+PAYMOB_HMAC_SECRET=
+# Integration IDs (card, wallet...), separated by commas
+PAYMOB_INTEGRATION_IDS=

@@ -1,0 +1,4 @@
+# Stripe: Developers > API keys. Then add a webhook to https://YOUR-SITE/api/webhooks/stripe with these events:
+# checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.expired
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=

@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "start": "next start",
+    "preview": null,
+    "db": "node scripts/migrate.mjs",
+    "admin": "node scripts/create-admin.mjs"
+  },
+  "dependencies": { "postgres": "^4.4.0", "server-only": "^0.0.1" },
+  "devDependencies": { "serve": null }
+}

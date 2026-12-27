@@ -1,0 +1,7 @@
+{
+  "name": "ديار النيل",
+  "slug": "example-real-estate",
+  "preset": "real-estate",
+  "locale": "ar",
+  "admin": false
+}

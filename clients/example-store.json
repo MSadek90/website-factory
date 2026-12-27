@@ -1,0 +1,9 @@
+{
+  "name": "رفّ",
+  "slug": "example-store",
+  "preset": "store",
+  "locale": "ar",
+  "currency": "EGP",
+  "admin": true,
+  "payments": ["cod", "whatsapp", "paymob", "stripe"]
+}
